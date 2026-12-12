@@ -68,7 +68,7 @@ class TeamWindow extends JFrame{
                 selectedTeam = TeamCBtn.getText();
             }
                 if(selectedTeam != null){
-                    openPlayersWindow(selectedTeam, leagueName);
+                    openTeamStatsWindow(selectedTeam, leagueName);
                     dispose();
                 }
             }
@@ -89,9 +89,9 @@ class TeamWindow extends JFrame{
         playersWindow.setVisible(true);
     }
 
-    /*private void openTeamStatsWindow(String TeamName) {
-        TeamStatsWindow teamStatsWindow = new TeamStatsWindow(TeamName);
+    private void openTeamStatsWindow(String TeamName, String leagueName) {
+        TeamStatsWindow teamStatsWindow = new TeamStatsWindow(TeamName, leagueName);
         teamStatsWindow.setVisible(true);
-    }*/
+    }
 }
      
