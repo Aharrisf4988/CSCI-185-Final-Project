@@ -24,6 +24,7 @@ class TeamWindow extends JFrame{
         JPanel transitionBtns = new JPanel(new FlowLayout(FlowLayout.CENTER));
         JButton goToPlayBtn = new JButton("Players");
         JButton statsBtn = new JButton("Team Stats");
+        JButton backBtn = new JButton("Back");
 
         TeamButtons.add(TeamABtn);
         TeamButtons.add(TeamBBtn);
@@ -33,6 +34,7 @@ class TeamWindow extends JFrame{
 
         transitionBtns.add(goToPlayBtn);
         transitionBtns.add(statsBtn);
+        transitionBtns.add(backBtn);
         add(transitionBtns, BorderLayout.SOUTH);
 
 
@@ -48,7 +50,7 @@ class TeamWindow extends JFrame{
                 selectedTeam = TeamCBtn.getText();
             }
                 if(selectedTeam != null){
-                    openPlayersWindow(selectedTeam);
+                    openPlayersWindow(selectedTeam, leagueName);
                     dispose();
                 }
             }
@@ -66,17 +68,24 @@ class TeamWindow extends JFrame{
                 selectedTeam = TeamCBtn.getText();
             }
                 if(selectedTeam != null){
-                    openPlayersWindow(selectedTeam);
+                    openPlayersWindow(selectedTeam, leagueName);
                     dispose();
                 }
+            }
+        });
+
+        backBtn.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                new MainWindow().setVisible(true);
+                dispose();
             }
         });
         
     }
 
 
-    private void openPlayersWindow(String TeamName) {
-        PlayerWindow playersWindow = new PlayerWindow(TeamName);
+    private void openPlayersWindow(String TeamName, String leagueName) {
+        PlayerWindow playersWindow = new PlayerWindow(TeamName, leagueName);
         playersWindow.setVisible(true);
     }
 
