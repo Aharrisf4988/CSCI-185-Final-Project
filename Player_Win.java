@@ -16,13 +16,13 @@ class PlayerWindow extends JFrame{
         setVisible(true);
 
         add(new JLabel("Select a Player", SwingConstants.CENTER), BorderLayout.NORTH);
-        JPanel PlayerButtons = new JPanel(new GridLayout(3, 2, 1, 0));
+        JPanel PlayerButtons = new JPanel(new GridLayout(2, 3, 1, 0));
         JLabel ManagerLabel = new JLabel("Manager: ");
         JRadioButton PlayerABtn = new JRadioButton("Player 1");
         JRadioButton PlayerBBtn = new JRadioButton("Player 2");
         JRadioButton PlayerCBtn = new JRadioButton("Player 3");
-        JRadioButton PlayerDBtn = new JRadioButton("Player 2");
-        JRadioButton PlayerEBtn = new JRadioButton("Player 4");
+        JRadioButton PlayerDBtn = new JRadioButton("Player 4");
+        JRadioButton PlayerEBtn = new JRadioButton("Player 5");
 
         PlayerButtons.add(PlayerABtn);
         PlayerButtons.add(PlayerBBtn);
@@ -58,9 +58,9 @@ class PlayerWindow extends JFrame{
                 } else if(PlayerCBtn.isSelected()) {
                     PlayerName = "Player 3";
                 } else if(PlayerDBtn.isSelected()) {
-                    PlayerName = "Player 2";
-                } else if(PlayerEBtn.isSelected()) {
                     PlayerName = "Player 4";
+                } else if(PlayerEBtn.isSelected()) {
+                    PlayerName = "Player 5";
                 }
                 if(PlayerName != null){
                     openPlayerStatsWindow(PlayerName, TeamName, LeagueName );

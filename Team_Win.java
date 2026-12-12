@@ -16,7 +16,7 @@ class TeamWindow extends JFrame{
 
 
         add(new JLabel("Select a Team", SwingConstants.CENTER), BorderLayout.NORTH);
-        JPanel TeamButtons = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        JPanel TeamButtons = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
         JRadioButton TeamABtn = new JRadioButton("Team A");
         JRadioButton TeamBBtn = new JRadioButton("Team B");
         JRadioButton TeamCBtn = new JRadioButton("Team C");
