@@ -16,7 +16,7 @@ class MainWindow extends JFrame {
         add(new JLabel("Select a League", SwingConstants.CENTER), BorderLayout.NORTH);
 
         // Example league buttons (replace or expand with your actual leagues)
-        JPanel leagueButtons = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        JPanel leagueButtons = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
         JButton leagueABtn = new JButton("League A");
         JButton leagueBBtn = new JButton("League B");
         JButton leagueCBtn = new JButton("League C");
@@ -45,7 +45,7 @@ class MainWindow extends JFrame {
         leagueButtons.add(leagueABtn);
         leagueButtons.add(leagueBBtn);
         leagueButtons.add(leagueCBtn);
-        add(leagueButtons, BorderLayout.SOUTH);
+        add(leagueButtons, BorderLayout.CENTER);
 
         setLocationRelativeTo(null);
     }
