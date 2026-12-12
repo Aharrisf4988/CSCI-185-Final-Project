@@ -29,7 +29,7 @@ class PlayerWindow extends JFrame{
 
         JPanel BottomPanel = new JPanel(new FlowLayout());
         JButton backBtn = new JButton("Back");
-        JButton statsBtn = new JButton("Confirm");
+        JButton statsBtn = new JButton("Stats");
         
         BottomPanel.add(backBtn);
         BottomPanel.add(statsBtn);
@@ -41,12 +41,32 @@ class PlayerWindow extends JFrame{
                 dispose();
             }
         });
-        /*statsBtn.addActionListener(new ActionListener() {
+        statsBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                // Handle confirm button action
+                String PlayerName = null;
+
+                if(PlayerABtn.isSelected()) {
+                    PlayerName = "Player 1";
+                } else if(PlayerBBtn.isSelected()) {
+                    PlayerName = "Player 2";
+                } else if(PlayerCBtn.isSelected()) {
+                    PlayerName = "Player 3";
+                }
+                if(PlayerName != null){
+                    openPlayerStatsWindow(PlayerName, TeamName, LeagueName );
+                    dispose();
+                }
+                
             }
-        });*/
-        };
+        });
+
+        
         
     }
+    public void openPlayerStatsWindow(String PlayerName, String TeamName, String LeagueName){
+            new PlayerStatsWindow(PlayerName, TeamName, LeagueName).setVisible(true);
+            PlayerStatsWindow playerStatsWindow = new PlayerStatsWindow(PlayerName, TeamName, LeagueName);
+            playerStatsWindow.setVisible(true);
+    }
+}
 
