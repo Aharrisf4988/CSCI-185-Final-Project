@@ -20,6 +20,8 @@ class TeamWindow extends JFrame{
         JRadioButton TeamABtn = new JRadioButton("Team A");
         JRadioButton TeamBBtn = new JRadioButton("Team B");
         JRadioButton TeamCBtn = new JRadioButton("Team C");
+        JRadioButton TeamDBtn = new JRadioButton("Team D");
+        JRadioButton TeamEBtn = new JRadioButton("Team E");
 
         JPanel transitionBtns = new JPanel(new FlowLayout(FlowLayout.CENTER));
         JButton goToPlayBtn = new JButton("Players");
@@ -29,6 +31,8 @@ class TeamWindow extends JFrame{
         TeamButtons.add(TeamABtn);
         TeamButtons.add(TeamBBtn);
         TeamButtons.add(TeamCBtn);
+        TeamButtons.add(TeamDBtn);
+        TeamButtons.add(TeamEBtn);
         add(TeamButtons, BorderLayout.CENTER);
 
 
@@ -48,6 +52,10 @@ class TeamWindow extends JFrame{
                 selectedTeam = TeamBBtn.getText();
             } else if (TeamCBtn.isSelected()) {
                 selectedTeam = TeamCBtn.getText();
+            } else if (TeamDBtn.isSelected()) {
+                selectedTeam = TeamDBtn.getText();
+            } else if (TeamEBtn.isSelected()) {
+                selectedTeam = TeamEBtn.getText();
             }
                 if(selectedTeam != null){
                     openPlayersWindow(selectedTeam, leagueName);
@@ -66,6 +74,10 @@ class TeamWindow extends JFrame{
                 selectedTeam = TeamBBtn.getText();
             } else if (TeamCBtn.isSelected()) {
                 selectedTeam = TeamCBtn.getText();
+            } else if (TeamDBtn.isSelected()) {
+                selectedTeam = TeamDBtn.getText();
+            } else if (TeamEBtn.isSelected()) {
+                selectedTeam = TeamEBtn.getText();
             }
                 if(selectedTeam != null){
                     openTeamStatsWindow(selectedTeam, leagueName);
