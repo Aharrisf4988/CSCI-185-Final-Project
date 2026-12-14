@@ -6,8 +6,10 @@ import java.awt.event.ActionListener;
 
 class TeamStatsWindow extends JFrame {
     
+
+    
     public TeamStatsWindow(String TeamName, String leagueName) {
-        super("Team Stats");
+        super("Team Stats: " + TeamName);
         setSize(500, 200);
         setLocation(100, 100);
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
