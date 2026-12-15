@@ -5,13 +5,23 @@ import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 class TeamWindow extends JFrame{
-    public TeamWindow(String leagueName){
+    private final String leagueName;
+    private final Map<String, StatSheet[]> teams;
 
+    public TeamWindow(String leagueName) {
+        this(leagueName, Collections.emptyMap());
+    }
+
+    public TeamWindow(String leagueName, Map<String, StatSheet[]> teams){
 
         super(leagueName);
+        this.leagueName = leagueName;
+        this.teams = teams;
         setSize(500, 200);
         setLocation(100, 100);
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
@@ -19,14 +29,15 @@ class TeamWindow extends JFrame{
 
         add(new JLabel("Select teams (choose two to compare)", SwingConstants.CENTER), BorderLayout.NORTH);
         JPanel TeamButtons = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
-        JCheckBox TeamABtn = new JCheckBox("Team A");
-        JCheckBox TeamBBtn = new JCheckBox("Team B");
-        JCheckBox TeamCBtn = new JCheckBox("Team C");
-        JCheckBox TeamDBtn = new JCheckBox("Team D");
-        JCheckBox TeamEBtn = new JCheckBox("Team E");
-        JCheckBox[] teamButtons = {
-            TeamABtn, TeamBBtn, TeamCBtn, TeamDBtn, TeamEBtn
-        };
+        List<JCheckBox> teamButtons = new ArrayList<>();
+        List<String> teamNames = teams.isEmpty()
+            ? new ArrayList<>(java.util.Arrays.asList("Team A", "Team B", "Team C", "Team D", "Team E"))
+            : new ArrayList<>(teams.keySet());
+        for (String teamName : teamNames) {
+            JCheckBox teamButton = new JCheckBox(teamName);
+            teamButtons.add(teamButton);
+            TeamButtons.add(teamButton);
+        }
 
         JPanel transitionBtns = new JPanel(new FlowLayout(FlowLayout.CENTER));
         JButton goToPlayBtn = new JButton("Players");
@@ -34,11 +45,6 @@ class TeamWindow extends JFrame{
         JButton compareBtn = new JButton("Compare Teams");
         JButton backBtn = new JButton("Back");
 
-        TeamButtons.add(TeamABtn);
-        TeamButtons.add(TeamBBtn);
-        TeamButtons.add(TeamCBtn);
-        TeamButtons.add(TeamDBtn);
-        TeamButtons.add(TeamEBtn);
         add(TeamButtons, BorderLayout.CENTER);
 
 
@@ -51,20 +57,8 @@ class TeamWindow extends JFrame{
 
         goToPlayBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-            String selectedTeam = null;
-
-            if (TeamABtn.isSelected()) {
-                selectedTeam = TeamABtn.getText();
-            } else if (TeamBBtn.isSelected()) {
-                selectedTeam = TeamBBtn.getText();
-            } else if (TeamCBtn.isSelected()) {
-                selectedTeam = TeamCBtn.getText();
-            } else if (TeamDBtn.isSelected()) {
-                selectedTeam = TeamDBtn.getText();
-            } else if (TeamEBtn.isSelected()) {
-                selectedTeam = TeamEBtn.getText();
-            }
-                if(selectedTeam != null){
+                String selectedTeam = getSelectedTeam(teamButtons);
+                if (selectedTeam != null) {
                     openPlayersWindow(selectedTeam, leagueName);
                     dispose();
                 }
@@ -101,20 +95,8 @@ class TeamWindow extends JFrame{
 
         statsBtn.addActionListener(new ActionListener() {
              public void actionPerformed(ActionEvent e) {
-                String selectedTeam = null;
-
-            if (TeamABtn.isSelected()) {
-                selectedTeam = TeamABtn.getText();
-            } else if (TeamBBtn.isSelected()) {
-                selectedTeam = TeamBBtn.getText();
-            } else if (TeamCBtn.isSelected()) {
-                selectedTeam = TeamCBtn.getText();
-            } else if (TeamDBtn.isSelected()) {
-                selectedTeam = TeamDBtn.getText();
-            } else if (TeamEBtn.isSelected()) {
-                selectedTeam = TeamEBtn.getText();
-            }
-                if(selectedTeam != null){
+                 String selectedTeam = getSelectedTeam(teamButtons);
+                 if (selectedTeam != null) {
                     openTeamStatsWindow(selectedTeam, leagueName);
                     dispose();
                 }
@@ -123,30 +105,56 @@ class TeamWindow extends JFrame{
 
         backBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                new MainWindow().setVisible(true);
+                new League_Win(teams).setVisible(true);
                 dispose();
             }
         });
         
     }
 
+    private String getSelectedTeam(List<JCheckBox> teamButtons) {
+        for (JCheckBox teamButton : teamButtons) {
+            if (teamButton.isSelected()) {
+                return teamButton.getText();
+            }
+        }
+        return null;
+    }
+
     private void openCompareTeamsWindow(String teamA, String teamB, String leagueName) {
-        CompareTeams compareTeamsWindow = new CompareTeams(teamA, teamB, leagueName) {
+        CompareTeams compareTeamsWindow = new CompareTeams(teamA, teamB, leagueName, teams) {
             protected String getTeamStats(String teamName) {
-                return "Team statistics are not available yet.";
+                StatSheet[] roster = teams.get(teamName);
+                if (roster == null || roster.length == 0) {
+                    return "Team statistics are not available yet.";
+                }
+
+                double points = 0;
+                double rebounds = 0;
+                double assists = 0;
+                for (StatSheet player : roster) {
+                    points += player.getPoints();
+                    rebounds += player.getRebounds();
+                    assists += player.getAssists();
+                }
+                return String.format(
+                    "<html>Avg points: %.1f<br>Avg rebounds: %.1f<br>Avg assists: %.1f</html>",
+                    points / roster.length,
+                    rebounds / roster.length,
+                    assists / roster.length
+                );
             }
         };
         compareTeamsWindow.setVisible(true);
     }
 
-
     private void openPlayersWindow(String TeamName, String leagueName) {
-        PlayerWindow playersWindow = new PlayerWindow(TeamName, leagueName);
+        PlayerWindow playersWindow = new PlayerWindow(TeamName, leagueName, teams);
         playersWindow.setVisible(true);
     }
 
     private void openTeamStatsWindow(String TeamName, String leagueName) {
-        TeamStatsWindow teamStatsWindow = new TeamStatsWindow(TeamName, leagueName);
+        TeamStatsWindow teamStatsWindow = new TeamStatsWindow(TeamName, leagueName, teams);
         teamStatsWindow.setVisible(true);
     }
 }

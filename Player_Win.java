@@ -5,30 +5,50 @@ import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
 class PlayerWindow extends JFrame{
     
-    public PlayerWindow(String TeamName, String LeagueName){
+    private final Map<String, StatSheet[]> teams;
+
+    public PlayerWindow(String TeamName, String LeagueName) {
+        this(TeamName, LeagueName, Collections.emptyMap());
+    }
+
+    public PlayerWindow(String TeamName, String LeagueName, Map<String, StatSheet[]> teams){
         super(TeamName);
+        this.teams = teams;
         setSize(500, 200);
         setLocation(100, 100);
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-        setVisible(true);
 
         add(new JLabel("Select a Player", SwingConstants.CENTER), BorderLayout.NORTH);
         JPanel PlayerButtons = new JPanel(new GridLayout(2, 3, 1, 0));
         JLabel ManagerLabel = new JLabel("Manager: ");
-        JRadioButton PlayerABtn = new JRadioButton("Player 1");
-        JRadioButton PlayerBBtn = new JRadioButton("Player 2");
-        JRadioButton PlayerCBtn = new JRadioButton("Player 3");
-        JRadioButton PlayerDBtn = new JRadioButton("Player 4");
-        JRadioButton PlayerEBtn = new JRadioButton("Player 5");
-
-        PlayerButtons.add(PlayerABtn);
-        PlayerButtons.add(PlayerBBtn);
-        PlayerButtons.add(PlayerCBtn);
-        PlayerButtons.add(PlayerDBtn);
-        PlayerButtons.add(PlayerEBtn);
+        StatSheet[] selectedRoster = teams.get(TeamName);
+        final StatSheet[] roster;
+        if (selectedRoster == null) {
+            roster = new StatSheet[] {
+                new StatSheet("Player 1", 0, 0, 0, 0, 0),
+                new StatSheet("Player 2", 0, 0, 0, 0, 0),
+                new StatSheet("Player 3", 0, 0, 0, 0, 0),
+                new StatSheet("Player 4", 0, 0, 0, 0, 0),
+                new StatSheet("Player 5", 0, 0, 0, 0, 0)
+            };
+        } else {
+            roster = selectedRoster;
+        }
+        List<JRadioButton> playerButtons = new ArrayList<>();
+        ButtonGroup playerGroup = new ButtonGroup();
+        for (StatSheet player : roster) {
+            JRadioButton playerButton = new JRadioButton(player.getPlayerName());
+            playerButtons.add(playerButton);
+            playerGroup.add(playerButton);
+            PlayerButtons.add(playerButton);
+        }
 
         add(ManagerLabel, BorderLayout.NORTH);
         add(PlayerButtons, BorderLayout.CENTER);
@@ -43,28 +63,18 @@ class PlayerWindow extends JFrame{
 
         backBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                new TeamWindow(LeagueName).setVisible(true);
+                new TeamWindow(LeagueName, teams).setVisible(true);
                 dispose();
             }
         });
         statsBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                String PlayerName = null;
-
-                if(PlayerABtn.isSelected()) {
-                    PlayerName = "Player 1";
-                } else if(PlayerBBtn.isSelected()) {
-                    PlayerName = "Player 2";
-                } else if(PlayerCBtn.isSelected()) {
-                    PlayerName = "Player 3";
-                } else if(PlayerDBtn.isSelected()) {
-                    PlayerName = "Player 4";
-                } else if(PlayerEBtn.isSelected()) {
-                    PlayerName = "Player 5";
-                }
-                if(PlayerName != null){
-                    openPlayerStatsWindow(PlayerName, TeamName, LeagueName );
-                    dispose();
+                for (int i = 0; i < playerButtons.size(); i++) {
+                    if (playerButtons.get(i).isSelected()) {
+                        openPlayerStatsWindow(roster[i], TeamName, LeagueName);
+                        dispose();
+                        break;
+                    }
                 }
 
             }
@@ -72,9 +82,8 @@ class PlayerWindow extends JFrame{
 
 
     }
-    public void openPlayerStatsWindow(String PlayerName, String TeamName, String LeagueName){
-            new PlayerStatsWindow(PlayerName, TeamName, LeagueName).setVisible(true);
-            PlayerStatsWindow playerStatsWindow = new PlayerStatsWindow(PlayerName, TeamName, LeagueName);
+    public void openPlayerStatsWindow(StatSheet player, String TeamName, String LeagueName){
+            PlayerStatsWindow playerStatsWindow = new PlayerStatsWindow(player, TeamName, player.getPlayerName(), LeagueName, teams);
             playerStatsWindow.setVisible(true);
     }
 }

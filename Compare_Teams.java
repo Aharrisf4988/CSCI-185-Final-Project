@@ -4,9 +4,20 @@ import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Collections;
+import java.util.Map;
 
 abstract class CompareTeams extends JFrame {
     public CompareTeams(String teamA, String teamB, String leagueName) {
+        this(teamA, teamB, leagueName, Collections.emptyMap());
+    }
+
+    public CompareTeams(
+        String teamA,
+        String teamB,
+        String leagueName,
+        Map<String, StatSheet[]> teams
+    ) {
         super("Compare Teams");
         setSize(600, 300);
         setLocationRelativeTo(null);
@@ -22,7 +33,7 @@ abstract class CompareTeams extends JFrame {
         JButton backButton = new JButton("Back");
         backButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                new TeamWindow(leagueName).setVisible(true);
+                new TeamWindow(leagueName, teams).setVisible(true);
                 dispose();
             }
         });
