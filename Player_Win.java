@@ -76,15 +76,14 @@ class PlayerWindow extends JFrame{
                         break;
                     }
                 }
+
             }
         });
 
-        
-        
+
     }
     public void openPlayerStatsWindow(StatSheet player, String TeamName, String LeagueName){
             PlayerStatsWindow playerStatsWindow = new PlayerStatsWindow(player, TeamName, player.getPlayerName(), LeagueName, teams);
             playerStatsWindow.setVisible(true);
     }
 }
-
