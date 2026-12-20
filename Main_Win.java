@@ -17,7 +17,17 @@ public class Main_Win {
             nbaTeams.put("Team D", roster.NBAteamD);
             nbaTeams.put("Team E", roster.NBAteamE);
 
+
+
+            Map<String, StatSheet[]> FIBATeams = new LinkedHashMap<>();
+            FIBATeams.put("USA", roster.USA);
+            FIBATeams.put("France", roster.France);
+            FIBATeams.put("Serbia", roster.Serbia);
+            FIBATeams.put("Canada", roster.Canada);
+            FIBATeams.put("Germany", roster.Germany);
+
             new League_Win(nbaTeams).setVisible(true);
+            new League_Win(FIBATeams).setVisible(true);
         });
     }
 }
