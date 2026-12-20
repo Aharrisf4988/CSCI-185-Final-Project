@@ -52,6 +52,16 @@ public class Roster {
                 return "Chris Finch";
             case "Thunder":
                 return "Mark Daigneault";
+            case "USA":
+                return "Steve Kerr";
+            case "France":
+                return "Vincent Collet";
+            case "Serbia":
+                return "Svetislav Pešić";
+            case "Canada":
+                return "Jordi Fernandez";
+            case "Germany":
+                return "Gordon Herbert";
             default:
                 return null;
         }
