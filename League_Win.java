@@ -25,7 +25,7 @@ public class League_Win extends JFrame {
         JPanel leagueButtons = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
         JButton leagueABtn = new JButton("NBA");
         JButton FIBABtn = new JButton("Fiba");
-        JButton leagueCBtn = new JButton("League C");
+        JButton leagueCBtn = new JButton("EuroLeague");
 
         leagueABtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -43,7 +43,7 @@ public class League_Win extends JFrame {
 
         leagueCBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                openTeamsWindow("League C", Collections.emptyMap());
+                openTeamsWindow("EuroLeague", Collections.emptyMap());
                 dispose();
             }
         });
