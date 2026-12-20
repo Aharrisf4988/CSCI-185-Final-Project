@@ -84,4 +84,49 @@ public class Roster {
 
     };
 
+       StatSheet[] Olympiacos_Greece = {
+        new StatSheet("Thomas Walkup", 5.3, 2.6, 5.7, 0.9, 0.0),
+        new StatSheet("Tyler Dorsey", 15.9, 2.3, 2.6, 0.7, 0.1),
+        new StatSheet("Evan Fournier",11.6, 2.1, 2.9, 0.8, 0.1),
+        new StatSheet("Sasha Vezenkov", 19.0, 6.4, 1.2, 0.6, 0.1),
+        new StatSheet("Nikola Milutinov", 10.2, 7.2, 1.4, 0.6, 0.6)
+    
+    };
+
+       StatSheet[] Valencia_Basket_Spain = {
+        new StatSheet("Jean Montero", 14.4, 3,0, 4.8, 1.1, 0.3),
+        new StatSheet("Brancou Badio", 11.2, 2.6, 2.3, 0.6, 0.2),
+        new StatSheet("Kameron Taylor", 11.8, 4.5, 2.1, 0.9, 0.3),
+        new StatSheet("Jaime Pradilla", 6.8, 4.1, 1.9, 0.6, 0.1),
+        new StatSheet("Nate Reuvers", 10.4, 3.3, 0.4, 0.5, 0.7)
+    
+    };
+    
+       StatSheet[] Fenerbahce_Turkey = {
+        new StatSheet("Wade Baldwin IV", 14.0, 3.2, 5.5, 0.7, 0.4),
+        new StatSheet("Devon Hall", 8.3, 2.9, 2.6, 0.5, 0.1),
+        new StatSheet("Tarik Biberovic", 11.3, 3.0, 1.3, 0.4, 0.1),
+        new StatSheet("Nicolo Melli", 7.3, 5.7, 1.6, 0.8, 0.5),
+        new StatSheet("Khem Birch", 3.9, 4.0, 0.4, 0.3, 0.4)
+    
+    };
+    
+       StatSheet[] Dubai_Baseketball_UAE = {
+        new StatSheet("Mckinley Wright", 12.7, 2.7, 6.1, 1.0, 0.2),
+        new StatSheet("Dzanan Musa", 14.3, 3.7, 3.2, 0.5, 0.2),
+        new StatSheet("Dwayne Bacon", 16.2, 4.1, 2.4, 0.8, 0.2),
+        new StatSheet("Filip Petrusev", 11.6, 4.8, 1.5, 0.6, 0.4),
+        new StatSheet("Mfiondu Kabengele", 14.2, 6.1, 1.2, 0.7, 0.7)
+    
+    };
+    
+       StatSheet[] Partizan_Serbia = {
+        new StatSheet("Carlik Jones", 15.3, 3.1, 4.6, 0.8, 0.3),
+        new StatSheet("Sterling Brown", 13.7, 2.8, 2.3, 0.9, 0.2),
+        new StatSheet("Issac Bonga", 9.9, 5.6, 1.5, 0.9, 0.5),
+        new StatSheet("Dylan Osetkowski", 7.2, 2.9, 1.0, 1.0, 0.1),
+        new StatSheet("Tyrique Jones", 10.6, 6.1, 2.1, 1.2, 0.16)
+    
+    };
+
 }
