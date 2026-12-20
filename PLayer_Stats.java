@@ -11,7 +11,15 @@ import java.util.Map;
 class PlayerStatsWindow extends JFrame {
 
     public PlayerStatsWindow(StatSheet player, String TeamName, String PlayerName, String LeagueName){
-        this(player, TeamName, PlayerName, LeagueName, Collections.emptyMap());
+        this(
+            player,
+            TeamName,
+            PlayerName,
+            LeagueName,
+            Collections.emptyMap(),
+            Collections.emptyMap(),
+            Collections.emptyMap()
+        );
     }
 
     public PlayerStatsWindow(
@@ -21,7 +29,26 @@ class PlayerStatsWindow extends JFrame {
         String LeagueName,
         Map<String, StatSheet[]> teams
     ) {
+        this(
+            player,
+            TeamName,
+            PlayerName,
+            LeagueName,
+            teams,
+            "NBA".equals(LeagueName) ? teams : Collections.emptyMap(),
+            "FIBA".equals(LeagueName) ? teams : Collections.emptyMap()
+        );
+    }
 
+    public PlayerStatsWindow(
+        StatSheet player,
+        String TeamName,
+        String PlayerName,
+        String LeagueName,
+        Map<String, StatSheet[]> teams,
+        Map<String, StatSheet[]> nbaTeams,
+        Map<String, StatSheet[]> FIBATeams
+    ) {
         super(player.getPlayerName() + " - " + TeamName);
         setSize(500, 200);
         setLocation(100, 100);
@@ -50,7 +77,7 @@ class PlayerStatsWindow extends JFrame {
 
         backBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                new PlayerWindow(TeamName, LeagueName, teams).setVisible(true);
+                new PlayerWindow(TeamName, LeagueName, teams, nbaTeams, FIBATeams).setVisible(true);
                 dispose();
             }
         });

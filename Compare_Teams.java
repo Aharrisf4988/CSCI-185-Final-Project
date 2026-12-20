@@ -18,6 +18,24 @@ abstract class CompareTeams extends JFrame {
         String leagueName,
         Map<String, StatSheet[]> teams
     ) {
+        this(
+            teamA,
+            teamB,
+            leagueName,
+            teams,
+            "NBA".equals(leagueName) ? teams : Collections.emptyMap(),
+            "FIBA".equals(leagueName) ? teams : Collections.emptyMap()
+        );
+    }
+
+    public CompareTeams(
+        String teamA,
+        String teamB,
+        String leagueName,
+        Map<String, StatSheet[]> teams,
+        Map<String, StatSheet[]> nbaTeams,
+        Map<String, StatSheet[]> FIBATeams
+    ) {
         super("Compare Teams");
         setSize(600, 300);
         setLocationRelativeTo(null);
@@ -33,7 +51,7 @@ abstract class CompareTeams extends JFrame {
         JButton backButton = new JButton("Back");
         backButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                new TeamWindow(leagueName, teams).setVisible(true);
+                new TeamWindow(leagueName, teams, nbaTeams, FIBATeams).setVisible(true);
                 dispose();
             }
         });
