@@ -1,45 +1,61 @@
 public class Roster {
     
     StatSheet[] NBAteamA = {
-        new StatSheet("A-Player 1", 25, 7, 5, 1, 2),
-        new StatSheet("A-Player 2", 18, 9, 4, 2, 1),
-        new StatSheet("A-Player 3", 22, 6, 8, 1, 3),
-        new StatSheet("A-Player 4", 14, 11, 3, 3, 1),
-        new StatSheet("A-Player 5", 20, 8, 6, 2, 2)
-    
+        new StatSheet("Jrue Holiday", 12.5, 5.4, 4.8, 0.8, 0.9),
+        new StatSheet("Derrick White", 15.2, 4.2, 5.2, 1.2, 1),
+        new StatSheet("Jaylen Brown", 23, 5.5, 3.6, 0.5, 1.2),
+        new StatSheet("Jayson Tatum", 26.9, 8.1, 4.9, 0.6, 1),
+        new StatSheet("Kristaps Porzingis", 20.1, 7.2, 2, 1.9, 0.7)
     };
 
     StatSheet[] NBAteamB = {
-        new StatSheet("B-Player 1", 25, 7, 5, 1, 2),
-        new StatSheet("B-Player 2", 18, 9, 4, 2, 1),
-        new StatSheet("B-Player 3", 22, 6, 8, 1, 3),
-        new StatSheet("B-Player 4", 14, 11, 3, 3, 1),
-        new StatSheet("B-Player 5", 20, 8, 6, 2, 2)
+        new StatSheet("Luka Doncic", 33.9, 9.2, 9.8, 0.5, 1.4),
+        new StatSheet("Kyrie Irving", 25.6, 5, 5.2, 0.5, 1.3),
+        new StatSheet("Derrick Jones Jr.", 8.6, 3.3, 1, 0.7, 0.7),
+        new StatSheet("P.J Washington", 12.9, 5.6, 1.9, 0.8, 1),
+        new StatSheet("Daniel Gafford", 11, 7.6, 1.6, 2.1, 0.9)
     };
 
     StatSheet[] NBAteamC = {
-        new StatSheet("C-Player 1", 25, 7, 5, 1, 2),
-        new StatSheet("C-Player 2", 18, 9, 4, 2, 1),
-        new StatSheet("C-Player 3", 22, 6, 8, 1, 3),
-        new StatSheet("C-Player 4", 14, 11, 3, 3, 1),
-        new StatSheet("C-Player 5", 20, 8, 6, 2, 2)
+        new StatSheet("Tyrese Haliburton", 20.1, 3.9, 10.9, 0.7, 1.2),
+        new StatSheet("Andrew Nembhard", 9.2, 2.1, 4.1, 0.1, 0.9),
+        new StatSheet("Aaron Nesmith", 12.2, 3.8, 1.5, 0.7, 0.9),
+        new StatSheet("Pascal Siakam", 21.7, 7.1, 4.3, 0.3, 0.8),
+        new StatSheet("Myles Turner", 17.1, 6.9, 1.3, 1.9, 0.5)
     };
 
     StatSheet[] NBAteamD = {
-        new StatSheet("D-Player 1", 25, 7, 5, 1, 2),
-        new StatSheet("D-Player 2", 18, 9, 4, 2, 1),
-        new StatSheet("D-Player 3", 22, 6, 8, 1, 3),
-        new StatSheet("D-Player 4", 14, 11, 3, 3, 1),
-        new StatSheet("D-Player 5", 20, 8, 6, 2, 2)
+        new StatSheet("Mike Conley", 11.4, 2.9, 5.9, 0.2, 1.2),
+        new StatSheet("Anthony Edwards", 25.9, 5.4, 5.1, 0.5, 1.3),
+        new StatSheet("Jaden Mcdaniels", 10.1, 3.1, 1.4, 0.6, 0.9),
+        new StatSheet("Karl Anthony Towns", 21.8, 8.3, 3, 0.7, 0.7),
+        new StatSheet("Rudy Gobert", 14, 12.9, 1.3, 2.1, 0.7)
     };
 
     StatSheet[] NBAteamE = {
-        new StatSheet("E-Player 1", 25, 7, 5, 1, 2),
-        new StatSheet("E-Player 2", 18, 9, 4, 2, 1),
-        new StatSheet("E-Player 3", 22, 6, 8, 1, 3),
-        new StatSheet("E-Player 4", 14, 11, 3, 3, 1),
-        new StatSheet("E-Player 5", 20, 8, 6, 2, 2)
+        new StatSheet("Shai Gilgeous Alexander", 30.1, 5.5, 6.2, 0.9, 2),
+        new StatSheet("Josh Giddey", 12.3, 6.4, 4.8, 0.6, 0.6),
+        new StatSheet("Lu Dort", 10.9, 3.6, 1.4, 0.6, 0.9),
+        new StatSheet("Jalen Williams", 19.1, 4, 4.5, 0.6, 1.1),
+        new StatSheet("Chet Holmgren", 16.5, 7.9, 2.4, 2.3, 0.6)
     };
+
+    public static String getHeadCoach(String teamName) {
+        switch (teamName) {
+            case "Celtics":
+                return "Joe Mazulla";
+            case "Mavericks":
+                return "Jason Kidd";
+            case "Pacers":
+                return "Rick Carlisle";
+            case "Timberwolves":
+                return "Chris Finch";
+            case "Thunder":
+                return "Mark Daigneault";
+            default:
+                return null;
+        }
+    }
 
     StatSheet[] USA = {
             new StatSheet("Jalen Brunson", 11, 3, 4, .4, 0),
