@@ -11,6 +11,7 @@ public class Main_Win {
             Roster NBAroster = new Roster();
 
             Roster FIBAroster = new Roster();
+            Roster EUROroster = new Roster();
 
             Map<String, StatSheet[]> nbaTeams = new LinkedHashMap<>();
             nbaTeams.put("Celtics", NBAroster.NBAteamA);
@@ -26,16 +27,14 @@ public class Main_Win {
             FIBATeams.put("Canada", FIBAroster.Canada);
             FIBATeams.put("Germany", FIBAroster.Germany);
 
-             Map<String, StatSheet[]> EuroTeams = new LinkedHashMap<>();
-            FIBATeams.put("Olympiacos ", roster.Olympiacos_Greece);
-            FIBATeams.put("Valencia Basket", roster.Valencia_Basket);
-            FIBATeams.put("Fenerbahce", roster.Fenerbahce_Turkey);
-            FIBATeams.put("Dubai Baseketball", roster.Dubai_Baseketball_UAE);
-            FIBATeams.put("Partizan", roster.Partizan_Serbia);
+            Map<String, StatSheet[]> EuroTeams = new LinkedHashMap<>();
+            EuroTeams.put("Olympiacos", EUROroster.Olympiacos_Greece);
+            EuroTeams.put("Valencia Basket", EUROroster.Valencia_Basket_Spain);
+            EuroTeams.put("Fenerbahce", EUROroster.Fenerbahce_Turkey);
+            EuroTeams.put("Dubai Basketball", EUROroster.Dubai_Baseketball_UAE);
+            EuroTeams.put("Partizan", EUROroster.Partizan_Serbia);
 
-            new League_Win(nbaTeams).setVisible(true);
-            new League_Win(FIBATeams).setVisible(true);
-            new League_Win(EuroTeams).setVisible(true);
+            new League_Win(nbaTeams, FIBATeams, EuroTeams).setVisible(true);
         });
     }
 }

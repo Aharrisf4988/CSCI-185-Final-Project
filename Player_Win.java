@@ -15,9 +15,10 @@ class PlayerWindow extends JFrame{
     private final Map<String, StatSheet[]> teams;
     private final Map<String, StatSheet[]> nbaTeams;
     private final Map<String, StatSheet[]> FIBATeams;
+    private final Map<String, StatSheet[]> EUROTeams;
 
     public PlayerWindow(String TeamName, String LeagueName) {
-        this(TeamName, LeagueName, Collections.emptyMap(), Collections.emptyMap(), Collections.emptyMap());
+        this(TeamName, LeagueName, Collections.emptyMap(), Collections.emptyMap(), Collections.emptyMap(), Collections.emptyMap());
     }
 
     public PlayerWindow(String TeamName, String LeagueName, Map<String, StatSheet[]> teams){
@@ -26,7 +27,8 @@ class PlayerWindow extends JFrame{
             LeagueName,
             teams,
             "NBA".equals(LeagueName) ? teams : Collections.emptyMap(),
-            "FIBA".equals(LeagueName) ? teams : Collections.emptyMap()
+            "FIBA".equals(LeagueName) ? teams : Collections.emptyMap(),
+            "EuroLeague".equals(LeagueName) ? teams : Collections.emptyMap()
         );
     }
 
@@ -35,12 +37,14 @@ class PlayerWindow extends JFrame{
         String LeagueName,
         Map<String, StatSheet[]> teams,
         Map<String, StatSheet[]> nbaTeams,
-        Map<String, StatSheet[]> FIBATeams
+        Map<String, StatSheet[]> FIBATeams,
+        Map<String, StatSheet[]> EUROTeams
     ){
         super(TeamName);
         this.teams = teams;
         this.nbaTeams = nbaTeams;
         this.FIBATeams = FIBATeams;
+        this.EUROTeams = EUROTeams;
         setSize(500, 200);
         setLocation(100, 100);
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
@@ -88,7 +92,7 @@ class PlayerWindow extends JFrame{
 
         backBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                new TeamWindow(LeagueName, teams, nbaTeams, FIBATeams).setVisible(true);
+                new TeamWindow(LeagueName, teams, nbaTeams, FIBATeams, EUROTeams).setVisible(true);
                 dispose();
             }
         });
@@ -120,7 +124,8 @@ class PlayerWindow extends JFrame{
                 LeagueName,
                 teams,
                 nbaTeams,
-                FIBATeams
+                FIBATeams,
+                EUROTeams
             );
             playerStatsWindow.setVisible(true);
     }

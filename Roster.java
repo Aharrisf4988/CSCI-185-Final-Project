@@ -62,6 +62,16 @@ public class Roster {
                 return "Jordi Fernandez";
             case "Germany":
                 return "Gordon Herbert";
+            case "Olympiacos":
+                return "Georgios Bartzokas";
+            case "Valencia Basket":
+                return "Pedro Martínez";
+            case "Fenerbahce":
+                return "Sarunas Jasikevicius";
+            case "Dubai Basketball":
+                return "Jurica Golemac";
+            case "Partizan":
+                return "Zeljko Obradovic";
             default:
                 return null;
         }
@@ -120,7 +130,7 @@ public class Roster {
     };
 
        StatSheet[] Valencia_Basket_Spain = {
-        new StatSheet("Jean Montero", 14.4, 3,0, 4.8, 1.1, 0.3),
+        new StatSheet("Jean Montero", 14.4, 3.0, 4.8, 1.1, 0.3),
         new StatSheet("Brancou Badio", 11.2, 2.6, 2.3, 0.6, 0.2),
         new StatSheet("Kameron Taylor", 11.8, 4.5, 2.1, 0.9, 0.3),
         new StatSheet("Jaime Pradilla", 6.8, 4.1, 1.9, 0.6, 0.1),

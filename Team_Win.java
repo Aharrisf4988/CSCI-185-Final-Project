@@ -14,32 +14,26 @@ class TeamWindow extends JFrame{
     private final Map<String, StatSheet[]> teams;
     private final Map<String, StatSheet[]> nbaTeams;
     private final Map<String, StatSheet[]> FIBATeams;
+    private final Map<String, StatSheet[]> EUROTeams;
 
     public TeamWindow(String leagueName) {
-        this(leagueName, Collections.emptyMap(), Collections.emptyMap(), Collections.emptyMap());
+        this(leagueName, Collections.emptyMap(), Collections.emptyMap(), Collections.emptyMap(), Collections.emptyMap());
     }
 
     public TeamWindow(String leagueName, Map<String, StatSheet[]> teams){
-        this(
-            leagueName,
-            teams,
-            "NBA".equals(leagueName) ? teams : Collections.emptyMap(),
-            "FIBA".equals(leagueName) ? teams : Collections.emptyMap()
-        );
+        this(leagueName, teams, "NBA".equals(leagueName) ? teams : Collections.emptyMap(), "FIBA".equals(leagueName) ? teams : Collections.emptyMap(), "EuroLeague".equals(leagueName) ? teams : Collections.emptyMap());
     }
 
     public TeamWindow(
         String leagueName,
-        Map<String, StatSheet[]> teams,
-        Map<String, StatSheet[]> nbaTeams,
-        Map<String, StatSheet[]> FIBATeams
-    ){
+        Map<String, StatSheet[]> teams, Map<String, StatSheet[]> nbaTeams, Map<String, StatSheet[]> FIBATeams, Map<String, StatSheet[]> EUROTeams){
 
         super(leagueName);
         this.leagueName = leagueName;
         this.teams = teams;
         this.nbaTeams = nbaTeams;
         this.FIBATeams = FIBATeams;
+        this.EUROTeams = EUROTeams;
         setSize(500, 200);
         setLocation(100, 100);
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
@@ -123,7 +117,7 @@ class TeamWindow extends JFrame{
 
         backBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                new League_Win(nbaTeams, FIBATeams).setVisible(true);
+                new League_Win(nbaTeams, FIBATeams, EUROTeams).setVisible(true);
                 dispose();
             }
         });
@@ -141,7 +135,7 @@ class TeamWindow extends JFrame{
 
     private void openCompareTeamsWindow(String teamA, String teamB, String leagueName) {
         CompareTeams compareTeamsWindow = new CompareTeams(
-            teamA, teamB, leagueName, teams, nbaTeams, FIBATeams
+            teamA, teamB, leagueName, teams, nbaTeams, FIBATeams, EUROTeams
         ) {
             protected String getTeamStats(String teamName) {
                 StatSheet[] roster = teams.get(teamName);
@@ -170,14 +164,14 @@ class TeamWindow extends JFrame{
 
     private void openPlayersWindow(String TeamName, String leagueName) {
         PlayerWindow playersWindow = new PlayerWindow(
-            TeamName, leagueName, teams, nbaTeams, FIBATeams
+            TeamName, leagueName, teams, nbaTeams, FIBATeams, EUROTeams
         );
         playersWindow.setVisible(true);
     }
 
     private void openTeamStatsWindow(String TeamName, String leagueName) {
         TeamStatsWindow teamStatsWindow = new TeamStatsWindow(
-            TeamName, leagueName, teams, nbaTeams, FIBATeams
+            TeamName, leagueName, teams, nbaTeams, FIBATeams, EUROTeams
         );
         teamStatsWindow.setVisible(true);
     }
