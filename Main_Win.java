@@ -27,11 +27,11 @@ public class Main_Win {
             FIBATeams.put("Germany", roster.Germany);
 
              Map<String, StatSheet[]> EuroTeams = new LinkedHashMap<>();
-            FIBATeams.put("Olympiacos ", roster.Olympiacos);
+            FIBATeams.put("Olympiacos ", roster.Olympiacos_Greece);
             FIBATeams.put("Valencia Basket", roster.Valencia_Basket);
-            FIBATeams.put("Fenerbahce", roster.Fenerbahce);
-            FIBATeams.put("Dubai Baseketball", roster.Dubai_Baseketball);
-            FIBATeams.put("Partizan", roster.Partizan);
+            FIBATeams.put("Fenerbahce", roster.Fenerbahce_Turkey);
+            FIBATeams.put("Dubai Baseketball", roster.Dubai_Baseketball_UAE);
+            FIBATeams.put("Partizan", roster.Partizan_Serbia);
 
             new League_Win(nbaTeams).setVisible(true);
             new League_Win(FIBATeams).setVisible(true);
