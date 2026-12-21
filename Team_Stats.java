@@ -10,17 +10,11 @@ import java.util.Map;
 class TeamStatsWindow extends JFrame {
     
     public TeamStatsWindow(String TeamName, String leagueName) {
-        this(TeamName, leagueName, Collections.emptyMap(), Collections.emptyMap(), Collections.emptyMap());
+        this(TeamName, leagueName, Collections.emptyMap(), Collections.emptyMap(), Collections.emptyMap(), Collections.emptyMap());
     }
 
     public TeamStatsWindow(String TeamName, String leagueName, Map<String, StatSheet[]> teams) {
-        this(
-            TeamName,
-            leagueName,
-            teams,
-            "NBA".equals(leagueName) ? teams : Collections.emptyMap(),
-            "FIBA".equals(leagueName) ? teams : Collections.emptyMap()
-        );
+        this(TeamName, leagueName, teams, "NBA".equals(leagueName) ? teams : Collections.emptyMap(), "FIBA".equals(leagueName) ? teams : Collections.emptyMap(), "EuroLeague".equals(leagueName) ? teams : Collections.emptyMap());
     }
 
     public TeamStatsWindow(
@@ -28,7 +22,8 @@ class TeamStatsWindow extends JFrame {
         String leagueName,
         Map<String, StatSheet[]> teams,
         Map<String, StatSheet[]> nbaTeams,
-        Map<String, StatSheet[]> FIBATeams
+        Map<String, StatSheet[]> FIBATeams,
+        Map<String, StatSheet[]> EUROTeams
     ) {
         super("Team Stats: " + TeamName);
         setSize(500, 200);
@@ -71,7 +66,7 @@ class TeamStatsWindow extends JFrame {
 
         backBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                new TeamWindow(leagueName, teams, nbaTeams, FIBATeams).setVisible(true);
+                new TeamWindow(leagueName, teams, nbaTeams, FIBATeams, EUROTeams).setVisible(true);
                 dispose();
             }
         });

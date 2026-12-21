@@ -18,6 +18,7 @@ class PlayerStatsWindow extends JFrame {
             LeagueName,
             Collections.emptyMap(),
             Collections.emptyMap(),
+            Collections.emptyMap(),
             Collections.emptyMap()
         );
     }
@@ -36,7 +37,9 @@ class PlayerStatsWindow extends JFrame {
             LeagueName,
             teams,
             "NBA".equals(LeagueName) ? teams : Collections.emptyMap(),
-            "FIBA".equals(LeagueName) ? teams : Collections.emptyMap()
+            "FIBA".equals(LeagueName) ? teams : Collections.emptyMap(),
+            "EuroLeague".equals(LeagueName) ? teams : Collections.emptyMap()
+
         );
     }
 
@@ -47,7 +50,8 @@ class PlayerStatsWindow extends JFrame {
         String LeagueName,
         Map<String, StatSheet[]> teams,
         Map<String, StatSheet[]> nbaTeams,
-        Map<String, StatSheet[]> FIBATeams
+        Map<String, StatSheet[]> FIBATeams,
+        Map<String, StatSheet[]> EUROTeams
     ) {
         super(player.getPlayerName() + " - " + TeamName);
         setSize(500, 200);
@@ -77,7 +81,7 @@ class PlayerStatsWindow extends JFrame {
 
         backBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                new PlayerWindow(TeamName, LeagueName, teams, nbaTeams, FIBATeams).setVisible(true);
+                new PlayerWindow(TeamName, LeagueName, teams, nbaTeams, FIBATeams, EUROTeams).setVisible(true);
                 dispose();
             }
         });
