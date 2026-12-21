@@ -12,16 +12,34 @@ import java.util.Map;
 class TeamWindow extends JFrame{
     private final String leagueName;
     private final Map<String, StatSheet[]> teams;
+    private final Map<String, StatSheet[]> nbaTeams;
+    private final Map<String, StatSheet[]> FIBATeams;
 
     public TeamWindow(String leagueName) {
-        this(leagueName, Collections.emptyMap());
+        this(leagueName, Collections.emptyMap(), Collections.emptyMap(), Collections.emptyMap());
     }
 
     public TeamWindow(String leagueName, Map<String, StatSheet[]> teams){
+        this(
+            leagueName,
+            teams,
+            "NBA".equals(leagueName) ? teams : Collections.emptyMap(),
+            "FIBA".equals(leagueName) ? teams : Collections.emptyMap()
+        );
+    }
+
+    public TeamWindow(
+        String leagueName,
+        Map<String, StatSheet[]> teams,
+        Map<String, StatSheet[]> nbaTeams,
+        Map<String, StatSheet[]> FIBATeams
+    ){
 
         super(leagueName);
         this.leagueName = leagueName;
         this.teams = teams;
+        this.nbaTeams = nbaTeams;
+        this.FIBATeams = FIBATeams;
         setSize(500, 200);
         setLocation(100, 100);
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
@@ -105,7 +123,7 @@ class TeamWindow extends JFrame{
 
         backBtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                new League_Win(teams).setVisible(true);
+                new League_Win(nbaTeams, FIBATeams).setVisible(true);
                 dispose();
             }
         });
@@ -122,7 +140,9 @@ class TeamWindow extends JFrame{
     }
 
     private void openCompareTeamsWindow(String teamA, String teamB, String leagueName) {
-        CompareTeams compareTeamsWindow = new CompareTeams(teamA, teamB, leagueName, teams) {
+        CompareTeams compareTeamsWindow = new CompareTeams(
+            teamA, teamB, leagueName, teams, nbaTeams, FIBATeams
+        ) {
             protected String getTeamStats(String teamName) {
                 StatSheet[] roster = teams.get(teamName);
                 if (roster == null || roster.length == 0) {
@@ -149,12 +169,16 @@ class TeamWindow extends JFrame{
     }
 
     private void openPlayersWindow(String TeamName, String leagueName) {
-        PlayerWindow playersWindow = new PlayerWindow(TeamName, leagueName, teams);
+        PlayerWindow playersWindow = new PlayerWindow(
+            TeamName, leagueName, teams, nbaTeams, FIBATeams
+        );
         playersWindow.setVisible(true);
     }
 
     private void openTeamStatsWindow(String TeamName, String leagueName) {
-        TeamStatsWindow teamStatsWindow = new TeamStatsWindow(TeamName, leagueName, teams);
+        TeamStatsWindow teamStatsWindow = new TeamStatsWindow(
+            TeamName, leagueName, teams, nbaTeams, FIBATeams
+        );
         teamStatsWindow.setVisible(true);
     }
 }

@@ -8,14 +8,17 @@ import java.util.Map;
 
 public class League_Win extends JFrame {
     private final Map<String, StatSheet[]> nbaTeams;
-
-   public League_Win() {
-       this(Collections.emptyMap());
-   }
+    private final Map<String, StatSheet[]> FIBATeams;
 
    public League_Win(Map<String, StatSheet[]> nbaTeams) {
+       this(nbaTeams, Collections.emptyMap());
+   }
+
+
+   public League_Win(Map<String, StatSheet[]> nbaTeams, Map<String, StatSheet[]> FIBATeams) {
    super("Hoop World - Leagues");
         this.nbaTeams = nbaTeams;
+        this.FIBATeams = FIBATeams;
         setSize(500, 300);
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
@@ -36,7 +39,7 @@ public class League_Win extends JFrame {
 
         FIBABtn.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                openTeamsWindow("FIBA", Collections.emptyMap());
+                openTeamsWindow("FIBA", FIBATeams);
                 dispose();
             }
         });
@@ -58,7 +61,7 @@ public class League_Win extends JFrame {
 
 
     private void openTeamsWindow(String leagueName, Map<String, StatSheet[]> teams) {
-        TeamWindow teamsWindow = new TeamWindow(leagueName, teams);
+        TeamWindow teamsWindow = new TeamWindow(leagueName, teams, nbaTeams, FIBATeams);
         teamsWindow.setVisible(true);
     }
 }

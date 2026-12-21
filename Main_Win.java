@@ -8,23 +8,23 @@ public class Main_Win {
         SwingUtilities.invokeLater(() -> {
             JFrame.setDefaultLookAndFeelDecorated(true);
 
-            Roster roster = new Roster();
+            Roster NBAroster = new Roster();
+
+            Roster FIBAroster = new Roster();
 
             Map<String, StatSheet[]> nbaTeams = new LinkedHashMap<>();
-            nbaTeams.put("Team A", roster.NBAteamA);
-            nbaTeams.put("Team B", roster.NBAteamB);
-            nbaTeams.put("Team C", roster.NBAteamC);
-            nbaTeams.put("Team D", roster.NBAteamD);
-            nbaTeams.put("Team E", roster.NBAteamE);
-
-
+            nbaTeams.put("Celtics", NBAroster.NBAteamA);
+            nbaTeams.put("Mavericks", NBAroster.NBAteamB);
+            nbaTeams.put("Pacers", NBAroster.NBAteamC);
+            nbaTeams.put("Timberwolves", NBAroster.NBAteamD);
+            nbaTeams.put("Thunder", NBAroster.NBAteamE);
 
             Map<String, StatSheet[]> FIBATeams = new LinkedHashMap<>();
-            FIBATeams.put("USA", roster.USA);
-            FIBATeams.put("France", roster.France);
-            FIBATeams.put("Serbia", roster.Serbia);
-            FIBATeams.put("Canada", roster.Canada);
-            FIBATeams.put("Germany", roster.Germany);
+            FIBATeams.put("USA", FIBAroster.USA);
+            FIBATeams.put("France", FIBAroster.France);
+            FIBATeams.put("Serbia", FIBAroster.Serbia);
+            FIBATeams.put("Canada", FIBAroster.Canada);
+            FIBATeams.put("Germany", FIBAroster.Germany);
 
              Map<String, StatSheet[]> EuroTeams = new LinkedHashMap<>();
             FIBATeams.put("Olympiacos ", roster.Olympiacos_Greece);
