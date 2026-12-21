@@ -26,7 +26,16 @@ public class Main_Win {
             FIBATeams.put("Canada", FIBAroster.Canada);
             FIBATeams.put("Germany", FIBAroster.Germany);
 
-            new League_Win(nbaTeams, FIBATeams).setVisible(true);
+             Map<String, StatSheet[]> EuroTeams = new LinkedHashMap<>();
+            FIBATeams.put("Olympiacos ", roster.Olympiacos_Greece);
+            FIBATeams.put("Valencia Basket", roster.Valencia_Basket);
+            FIBATeams.put("Fenerbahce", roster.Fenerbahce_Turkey);
+            FIBATeams.put("Dubai Baseketball", roster.Dubai_Baseketball_UAE);
+            FIBATeams.put("Partizan", roster.Partizan_Serbia);
+
+            new League_Win(nbaTeams).setVisible(true);
+            new League_Win(FIBATeams).setVisible(true);
+            new League_Win(EuroTeams).setVisible(true);
         });
     }
 }
