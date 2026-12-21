@@ -53,7 +53,7 @@ public class League_Win extends JFrame {
 
         leagueButtons.add(leagueABtn);
         leagueButtons.add(FIBABtn);
-        leagueButtons.add(leagueCBtn);
+        leagueButtons.add(EuroLeagueBtn);
         add(leagueButtons, BorderLayout.CENTER);
 
         setLocationRelativeTo(null);
